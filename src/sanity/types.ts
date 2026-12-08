@@ -126,8 +126,6 @@ export type SiteSettings = {
   topBarText?: string;
   topBarLink?: string;
   phoneAustralia?: string;
-  phoneAustraliaAlt?: string;
-  phoneVietnam?: string;
   whatsappUrl?: string;
   email?: string;
   street?: string;

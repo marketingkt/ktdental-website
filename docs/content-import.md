@@ -131,3 +131,6 @@ python3 -I scripts/wp-import/build_seed.py <snapshot_dir> src/content/seed
 python3 -I scripts/wp-import/verify_seed.py <snapshot_dir> src/content/seed/dataset.ndjson
 ```
 Requires Python 3 with `beautifulsoup4` and `lxml`. The snapshot is `old-site-backup/ktdental-old-site-snapshot.tar.gz` in the project files.
+
+
+> **Update 2026-12-08:** the clinic confirmed +61 2 8766 6697 is the only contact number. `phoneAustraliaAlt` and `phoneVietnam` were removed, and the contact page info box now shows +61 2 8766 6697.

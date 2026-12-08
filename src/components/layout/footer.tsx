@@ -33,14 +33,6 @@ export function Footer({ settings, existingPolicies }: { settings: SiteSettings;
                 {[s.street, s.locality, s.city, "Vietnam"].filter(Boolean).join(", ")}
               </span>
             </p>
-            {s.phoneVietnam && (
-              <p className="flex gap-3">
-                <Phone className="mt-1 size-4 shrink-0 text-champagne" aria-hidden />
-                <a href={`tel:${toTel(s.phoneVietnam)}`} data-track-location="footer" className={link}>
-                  {s.phoneVietnam}
-                </a>
-              </p>
-            )}
             {s.phoneAustralia && (
               <p className="flex gap-3">
                 <Phone className="mt-1 size-4 shrink-0 text-champagne" aria-hidden />

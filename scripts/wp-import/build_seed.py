@@ -434,8 +434,6 @@ add(
         "_type": "siteSettings",
         "clinicName": "KT Dental Centre™",
         "phoneAustralia": "+61 2 8766 6697",
-        "phoneAustraliaAlt": "(02)8766 6698",
-        "phoneVietnam": "(028) 5559 9968",
         "whatsappUrl": "https://wa.me/message/AETJQKYOMKDRG1",
         "email": "admin@ktdental.com.vn",
         "street": "No. 1 Suong Nguyet Anh Street",
@@ -973,7 +971,8 @@ add(
                     ("strong", "Address:"),
                     "No. 1 Suong Nguyet Anh Street, Ben Thanh Ward, Ho Chi Minh City, Vietnam",
                     ("strong", "Phone:"),
-                    "(028) 5559 9968",
+                    # The clinic confirmed +61 2 8766 6697 is the only contact number (2026-12-08)
+                    "+61 2 8766 6697",
                     ("strong", "Opening hours"),
                     "Monday to Sunday: 8:00 am – 18:00 pm",
                     "Public Holidays: Closed",

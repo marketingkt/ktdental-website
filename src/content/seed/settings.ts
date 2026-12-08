@@ -4,8 +4,6 @@ import { siteConfig } from "@/config/site";
 export const settings: SiteSettings = {
   clinicName: siteConfig.name,
   phoneAustralia: siteConfig.phones.australia.display,
-  phoneAustraliaAlt: siteConfig.phones.australiaAlt.display,
-  phoneVietnam: siteConfig.phones.vietnam.display,
   whatsappUrl: siteConfig.whatsapp.url,
   email: siteConfig.email,
   street: siteConfig.address.street,
