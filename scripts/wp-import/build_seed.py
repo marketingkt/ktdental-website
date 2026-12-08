@@ -435,7 +435,7 @@ add(
         "clinicName": "KT Dental Centre™",
         "phoneAustralia": "+61 2 8766 6697",
         "phoneAustraliaAlt": "(02)8766 6698",
-        "phoneVietnam": "02855599968",
+        "phoneVietnam": "(028) 5559 9968",
         "whatsappUrl": "https://wa.me/message/AETJQKYOMKDRG1",
         "email": "admin@ktdental.com.vn",
         "street": "No. 1 Suong Nguyet Anh Street",
@@ -443,7 +443,8 @@ add(
         "city": "Ho Chi Minh City",
         "mapUrl": "https://maps.app.goo.gl/6h8ghE8GAhuqTxBDA",
         "hoursLabel": "Monday – Sunday: 8:00 – 18:00",
-        "hoursNote": "Consultation in Sydney – Now Available",
+        "hoursNote": "Public Holidays: Closed",
+        "topBarText": "Consultation in Sydney – Now Available",
         "partnerOffices": [
             {"_type": "office", "_key": key(), "name": "TCARE DENTAL CENTRE®", "address": "321 Beamish Street, Campsie NSW 2194, Australia."},
             {"_type": "office", "_key": key(), "name": "TCARE DENTAL CENTRE®", "address": "27 Villawood Place, Villawood NSW 2163, Australia"},
@@ -968,6 +969,14 @@ add(
                 body=rt(
                     "With an experienced team of dental clinicians and modern technology aligned with Australian clinical standards, KT Dental Centre™ provides personalised consultation and treatment planning to help patients better understand their oral health and suitable treatment options.",
                     "We offer tailored consultations for services such as dental implants, full mouth restorations, and comprehensive smile rehabilitation, ensuring clear treatment planning, safety, and long-term results.",
+                    ("h3", "KT DENTAL CENTRE"),
+                    ("strong", "Address:"),
+                    "No. 1 Suong Nguyet Anh Street, Ben Thanh Ward, Ho Chi Minh City, Vietnam",
+                    ("strong", "Phone:"),
+                    "(028) 5559 9968",
+                    ("strong", "Opening hours"),
+                    "Monday to Sunday: 8:00 am – 18:00 pm",
+                    "Public Holidays: Closed",
                 ),
             ),
             sec(
