@@ -26,12 +26,6 @@ export function Contact({ anchorId, tone, eyebrow, heading, body, settings: s }:
                 {address}
               </span>
             </li>
-            {s.phoneVietnam && (
-              <li className="flex gap-4">
-                <Phone className="mt-1 size-5 shrink-0 text-bronze" aria-hidden />
-                <a href={`tel:${toTel(s.phoneVietnam)}`} data-track-location="contact" className="text-ink">{s.phoneVietnam}</a>
-              </li>
-            )}
             {s.phoneAustralia && (
               <li className="flex gap-4">
                 <Phone className="mt-1 size-5 shrink-0 text-bronze" aria-hidden />

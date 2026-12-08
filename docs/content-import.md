@@ -19,10 +19,10 @@ downloads them from the old site. **Import before the old site is switched off.*
 
 - Every visible string is copied verbatim. `scripts/wp-import/verify_seed.py` checks each string in the
   NDJSON against the snapshot. Result: everything matches except the 3 items below, which come
-  from link targets rather than visible text.
+  from link targets or iframe attributes rather than visible text.
   - `siteSettings.phoneAustraliaAlt` = `(02)8766 6698`: target of the header "Call now" button (`tel:(02)8766%206698`).
-  - `siteSettings.phoneVietnam` = `02855599968`: target of every "Hotline: +61 2 8766 6697" link in the footer.
-    **The text says +61 2 8766 6697, but the link dialled 028 5559 9968.** The clinic needs to confirm which number is right.
+  - Footer "Hotline: +61 2 8766 6697" links dialled `02855599968`. That Vietnam number is displayed verbatim as
+    "(028) 5559 9968" in the contact page info box, so `siteSettings.phoneVietnam` uses that display form.
   - YouTube embed title "YouTube video player" (iframe attribute).
 - Formatting-only changes: Facebook-style Unicode bold letters (𝐊𝐓 𝐃𝐞𝐧𝐭𝐚𝐥…) in "Note To Our Patients"
   turned into normal letters with bold formatting. `• ` bullets turned into list items. Two headings
@@ -118,7 +118,7 @@ The 17 post slugs:
   This was the form above the footer on every old page. All "Book …" buttons link to `#book`.
   Contact uses its own booking section ("Consult With Our Dental Team") instead.
 - `statsSection`: hide the whole section, intro included, when no item is `verified`.
-- The top-bar text "Consultation in Sydney – Now Available" is in `siteSettings.hoursNote` (no better field).
+- The top-bar text "Consultation in Sydney – Now Available" is in `siteSettings.topBarText`; `hoursNote` is "Public Holidays: Closed" (contact page info box).
 - The old floating buttons were WhatsApp (`wa.me/message/AETJQKYOMKDRG1`, "Chat via WhatsApp / Speak with KT Dental") and
   phone (`tel:+61287666697`, "Call KT Dental / Australia Support Line"). No Zalo or Messenger link existed on the old site.
 - Old booking form fields: First Name, Last Name, Email, Phone number, Postcode, "What Treatment Are You Interested In?"
@@ -131,3 +131,6 @@ python3 -I scripts/wp-import/build_seed.py <snapshot_dir> src/content/seed
 python3 -I scripts/wp-import/verify_seed.py <snapshot_dir> src/content/seed/dataset.ndjson
 ```
 Requires Python 3 with `beautifulsoup4` and `lxml`. The snapshot is `old-site-backup/ktdental-old-site-snapshot.tar.gz` in the project files.
+
+
+> **Update 2026-12-08:** the clinic confirmed +61 2 8766 6697 is the only contact number. `phoneAustraliaAlt` and `phoneVietnam` were removed, and the contact page info box now shows +61 2 8766 6697.
