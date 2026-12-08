@@ -123,6 +123,8 @@ export type Service = ServiceCard & {
 
 export type SiteSettings = {
   clinicName?: string;
+  topBarText?: string;
+  topBarLink?: string;
   phoneAustralia?: string;
   phoneAustraliaAlt?: string;
   phoneVietnam?: string;

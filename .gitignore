@@ -43,3 +43,6 @@ next-env.d.ts
 
 # sanity studio build
 /dist
+
+# generated from dataset.ndjson by scripts/build-seed.mjs
+/src/content/seed/dataset.generated.json

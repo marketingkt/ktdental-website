@@ -9,11 +9,12 @@
     "lint": "eslint",
     "predev": "node scripts/build-seed.mjs",
     "prebuild": "node scripts/build-seed.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node scripts/build-seed.mjs && tsc --noEmit",
     "seed:import": "sanity dataset import src/content/seed/dataset.ndjson production --replace",
     "studio": "sanity dev",
     "studio:deploy": "sanity deploy",
-    "studio:build": "sanity build"
+    "studio:build": "sanity build",
+    "postinstall": "node scripts/build-seed.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^8.0.2",

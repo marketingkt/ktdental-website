@@ -1,4 +1,5 @@
 import { Header } from "@/components/layout/header";
+import { TopBar } from "@/components/layout/top-bar";
 import { Footer, policySlugs } from "@/components/layout/footer";
 import { FloatingBar } from "@/components/layout/floating-bar";
 import { Analytics } from "@/components/analytics/analytics";
@@ -10,6 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const [settings, existingPolicies] = await Promise.all([getSettings(), getExistingPageSlugs(policySlugs)]);
   return (
     <>
+      <TopBar settings={settings} />
       <Header settings={settings} />
       <main id="content">{children}</main>
       <Footer settings={settings} existingPolicies={existingPolicies} />
