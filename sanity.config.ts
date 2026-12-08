@@ -12,7 +12,7 @@ import { structure } from "./src/sanity/structure";
 
 export default defineConfig({
   title: "KT Dental",
-  projectId: projectId || "missing-project-id",
+  projectId: projectId || "u934j81h",
   dataset,
   schema: {
     types: schemaTypes,
