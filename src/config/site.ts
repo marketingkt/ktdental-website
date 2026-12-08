@@ -4,11 +4,9 @@
  * Editors change these in Sanity (Site settings). The values here are only used
  * when Sanity is not configured or a field is empty.
  *
- * TO CONFIRM WITH THE CLINIC (the current site shows three different numbers):
- *  - phones.australia      "+61 2 8766 6697"  (header + "Australia support line")
- *  - phones.australiaAlt   "+61 2 8766 6698"  (shown as "(02) 8766 6698" on a "Call now" link)
- *  - phones.vietnam        "+84 28 5559 9968" (contact page "(028) 5559 9968"; footer tel: link)
- *  - whatsapp.url          https://wa.me/message/AETJQKYOMKDRG1
+ * Phone: the clinic confirmed +61 2 8766 6697 is the ONLY contact number (2026-12-08).
+ * Do not add the old site's (02) 8766 6698 or (028) 5559 9968.
+ * Still to confirm: whatsapp.url https://wa.me/message/AETJQKYOMKDRG1
  */
 export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ktdental.com.vn").replace(/\/$/, ""),
@@ -20,8 +18,6 @@ export const siteConfig = {
     "Australian-standard dentistry in Ho Chi Minh City, in cooperation with TCare Dental Centre®, Sydney. Dental implants, Porcelain T Veneers® and Vietnam dental tourism.",
   phones: {
     australia: { display: "+61 2 8766 6697", tel: "+61287666697" },
-    australiaAlt: { display: "(02) 8766 6698", tel: "+61287666698" },
-    vietnam: { display: "(028) 5559 9968", tel: "+842855599968" },
   },
   whatsapp: {
     url: "https://wa.me/message/AETJQKYOMKDRG1",
