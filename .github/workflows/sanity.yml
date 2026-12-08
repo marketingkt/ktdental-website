@@ -1,0 +1,34 @@
+# Run from GitHub → Actions → "Sanity: import content / deploy Studio" → Run workflow.
+# Needs the repository secret SANITY_AUTH_TOKEN (sanity.io/manage → API → Tokens → Editor token).
+name: "Sanity: import content / deploy Studio"
+on:
+  workflow_dispatch:
+    inputs:
+      import_content:
+        description: "Import the old-site content (replaces documents with the same id)"
+        type: boolean
+        default: true
+      deploy_studio:
+        description: "Deploy Sanity Studio to https://ktdental.sanity.studio"
+        type: boolean
+        default: true
+env:
+  NEXT_PUBLIC_SANITY_PROJECT_ID: u934j81h
+  NEXT_PUBLIC_SANITY_DATASET: production
+  SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Import content
+        if: ${{ inputs.import_content }}
+        run: npx sanity dataset import src/content/seed/dataset.ndjson production --replace
+      - name: Deploy Studio
+        if: ${{ inputs.deploy_studio }}
+        run: npx sanity deploy --yes
