@@ -34,6 +34,11 @@ export const legacyRedirects: Record<string, string> = {
   "/our-blog": "/blog",
   "/feed": "/blog",
   "/home": "/",
+  // Added by the content import (checked against the live old site 2026-12-08)
+  "/home-page-2": "/",
+  "/demo": "/",
+  "/cover/note-to-our-patients": "/note-to-our-patients",
+  "/comments/feed": "/blog",
   ...Object.fromEntries(legacyPostSlugs.map((slug) => [`/${slug}`, `/blog/${slug}`])),
 };
 
@@ -43,6 +48,18 @@ const legacyPrefixes: [prefix: string, destination: string][] = [
   ["/author/", "/blog"],
   ["/tag/", "/blog"],
   ["/our-blog/page/", "/blog"],
+  ["/cover/", "/"],
+  ["/smile_case/", "/results"],
+  ["/catagory/", "/results"], // sic: old site's case category base
+];
+
+/** Old XML sitemaps (have a file extension, so handled in next.config redirects, not middleware). */
+export const legacySitemaps = [
+  "/sitemap_index.xml",
+  "/wp-sitemap.xml",
+  "/post-sitemap.xml",
+  "/page-sitemap.xml",
+  "/category-sitemap.xml",
 ];
 
 export function legacyRedirectMap(path: string): string | null {

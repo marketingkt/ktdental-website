@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacySitemaps } from "./src/lib/redirects";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -23,6 +24,9 @@ const nextConfig: NextConfig = {
       // imported into Sanity. Remove once scripts/import has run.
       { protocol: "https", hostname: "ktdental.com.vn", pathname: "/wp-content/uploads/**" },
     ],
+  },
+  async redirects() {
+    return legacySitemaps.map((source) => ({ source, destination: "/sitemap.xml", statusCode: 301 as const }));
   },
   async headers() {
     return [
