@@ -102,7 +102,7 @@ Add `data-track-location="..."` to say where the click happened.
 - Never commit `.env*` files (only `.env.example`).
 
 ## Open items to confirm with the clinic
-- Official phone numbers: the old site shows +61 2 8766 6697, (02) 8766 6698 and (028) 5559 9968. WhatsApp link: wa.me/message/AETJQKYOMKDRG1.
+- Phone: **+61 2 8766 6697 is the only contact number** (confirmed by the clinic 2026-12-08). Never show (02) 8766 6698 or (028) 5559 9968. WhatsApp link wa.me/message/AETJQKYOMKDRG1 still to confirm.
 - Evidence for "Top 5 Neodent implant users", "Over 50,000 patients", "1/3 of the cost compared to Australia", "Over a decade of clinical experience" (the implant page also says "Since 2024").
 - Patient consent for each before/after case.
 - Official logo SVG (placeholder wordmark in `src/components/logo.tsx` and `public/logo-kt-dental.svg`).
