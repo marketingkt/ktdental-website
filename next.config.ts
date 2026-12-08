@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { legacyRedirects } from "./src/lib/redirects";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -12,6 +11,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Trailing slashes and old WordPress URLs are redirected in one hop by src/middleware.ts
+  skipTrailingSlashRedirect: true,
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [384, 640, 750, 828, 1080, 1200, 1600, 1920],
@@ -23,14 +24,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "ktdental.com.vn", pathname: "/wp-content/uploads/**" },
     ],
   },
-  async redirects() {
-    return legacyRedirects;
-  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      // The embedded Studio must not be indexed
-      { source: "/studio/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
 };

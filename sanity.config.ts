@@ -1,14 +1,16 @@
-"use client";
-
+/**
+ * Sanity Studio (content editor). Runs separately from the website, like the
+ * official Sanity + Next.js starter: `npm run studio` locally, `npm run studio:deploy`
+ * to host it at https://<name>.sanity.studio.
+ */
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
-import { apiVersion, dataset, projectId, studioUrl } from "./src/sanity/env";
+import { apiVersion, dataset, projectId } from "./src/sanity/env";
 import { schemaTypes, singletonTypes } from "./src/sanity/schemaTypes";
 import { structure } from "./src/sanity/structure";
 
 export default defineConfig({
-  basePath: studioUrl,
   title: "KT Dental",
   projectId: projectId || "missing-project-id",
   dataset,

@@ -1,5 +1,5 @@
 import { createClient } from "next-sanity";
-import { apiVersion, dataset, projectId, isSanityConfigured, studioUrl } from "./env";
+import { apiVersion, dataset, projectId, isSanityConfigured } from "./env";
 
 export const client = isSanityConfigured
   ? createClient({
@@ -8,6 +8,5 @@ export const client = isSanityConfigured
       apiVersion,
       useCdn: true,
       perspective: "published",
-      stega: { studioUrl },
     })
   : null;

@@ -9,6 +9,17 @@ const img = (field: string) => `${field}{
   "lqip": asset->metadata.lqip
 }`;
 
+/** Rich text with inline images expanded to URLs. */
+const rt = (field: string) => `${field}[]{
+  ...,
+  _type == "imageWithAlt" => {
+    "url": asset->url,
+    "width": asset->metadata.dimensions.width,
+    "height": asset->metadata.dimensions.height,
+    "lqip": asset->metadata.lqip
+  }
+}`;
+
 const cta = `{label, href, variant}`;
 const seo = `seo{title, description, noIndex, ${img("image")}}`;
 const doctorCard = `_id, name, "slug": slug.current, role, ${img("photo")}, qualifications, specialties`;
@@ -23,8 +34,8 @@ const sections = `sections[]{
   eyebrow,
   heading,
   subheading,
-  body,
-  intro,
+  ${rt("body")},
+  ${rt("intro")},
   imagePosition,
   columns,
   badges,
@@ -34,12 +45,12 @@ const sections = `sections[]{
   ctas[]${cta},
   cta${cta},
   items[]{
-    _key, title, body, value, label, verified,
+    _key, title, ${rt("body")}, value, label, verified,
     ${img("image")},
     link${cta}
   },
-  steps[]{_key, title, body},
-  faqs[]->{_id, question, answer},
+  steps[]{_key, title, ${rt("body")}},
+  faqs[]->{_id, question, ${rt("answer")}},
   doctors[]->{${doctorCard}},
   services[]->{${serviceCard}},
   "serviceSlug": service->slug.current
@@ -62,7 +73,7 @@ export const servicesQuery = defineQuery(`*[_type == "service"] | order(order as
 export const doctorsQuery = defineQuery(`*[_type == "doctor"] | order(order asc, name asc){${doctorCard}}`);
 
 export const doctorQuery = defineQuery(`*[_type == "doctor" && slug.current == $slug][0]{
-  ${doctorCard}, languages, bio, ${seo}
+  ${doctorCard}, languages, ${rt("bio")}, ${seo}
 }`);
 
 const postCard = `_id, title, "slug": slug.current, publishedAt, excerpt, language, ${img("mainImage")}`;
@@ -74,7 +85,7 @@ export const postsQuery = defineQuery(
 export const postCountQuery = defineQuery(`count(*[_type == "post" && defined(slug.current)])`);
 
 export const postQuery = defineQuery(`*[_type == "post" && slug.current == $slug][0]{
-  ${postCard}, body, "updatedAt": _updatedAt, ${seo}
+  ${postCard}, ${rt("body")}, "updatedAt": _updatedAt, ${seo}
 }`);
 
 export const casesQuery = defineQuery(`*[_type == "beforeAfterCase" && consent == true

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { bookingSchema, type BookingInput } from "@/lib/booking";
+import { bookingSchema, fieldErrors, type BookingInput } from "@/lib/booking";
 
 export const runtime = "nodejs";
 
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
   const parsed = bookingSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { ok: false, error: "Please check the form", fields: parsed.error.flatten().fieldErrors },
+      { ok: false, error: "Please check the form", fields: fieldErrors(parsed.error) },
       { status: 422 },
     );
   }

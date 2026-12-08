@@ -2,15 +2,8 @@
  * 301 redirects from the old WordPress URLs (ktdental.com.vn) to the new routes.
  * Source of truth for the old URLs: post-sitemap.xml and page-sitemap.xml on the
  * old site (checked 2026-12-08). /results/ and /contact/ keep the same path.
+ * Applied by src/middleware.ts (trailing slashes are stripped before lookup).
  */
-
-type Redirect = { source: string; destination: string; statusCode: 301 };
-
-const r = (source: string, destination: string): Redirect => ({
-  source,
-  destination,
-  statusCode: 301,
-});
 
 /** Old blog posts lived at the root: /<slug>/ → /blog/<slug> */
 export const legacyPostSlugs = [
@@ -33,24 +26,31 @@ export const legacyPostSlugs = [
   "vov-ghi-nhan-la-chuan-nha-khoa-australia",
 ] as const;
 
-export const legacyRedirects: Redirect[] = [
-  r("/dental-implant", "/treatments/dental-implants"),
-  r("/dental-implant/", "/treatments/dental-implants"),
-  r("/porcelain-t-veneers", "/treatments/porcelain-veneers"),
-  r("/porcelain-t-veneers/", "/treatments/porcelain-veneers"),
-  r("/vietnam-dental-tourism", "/dental-tourism-vietnam"),
-  r("/vietnam-dental-tourism/", "/dental-tourism-vietnam"),
-  r("/our-blog", "/blog"),
-  r("/our-blog/", "/blog"),
-  r("/category/our-blog", "/blog"),
-  r("/category/our-blog/", "/blog"),
-  r("/category/:slug*", "/blog"),
-  r("/author/:slug*", "/blog"),
-  r("/feed", "/blog"),
-  r("/feed/", "/blog"),
-  r("/home", "/"),
-  ...legacyPostSlugs.flatMap((slug) => [
-    r(`/${slug}`, `/blog/${slug}`),
-    r(`/${slug}/`, `/blog/${slug}`),
-  ]),
+/** Exact path matches (no trailing slash). */
+export const legacyRedirects: Record<string, string> = {
+  "/dental-implant": "/treatments/dental-implants",
+  "/porcelain-t-veneers": "/treatments/porcelain-veneers",
+  "/vietnam-dental-tourism": "/dental-tourism-vietnam",
+  "/our-blog": "/blog",
+  "/feed": "/blog",
+  "/home": "/",
+  ...Object.fromEntries(legacyPostSlugs.map((slug) => [`/${slug}`, `/blog/${slug}`])),
+};
+
+/** Prefix matches for WordPress archive URLs. */
+const legacyPrefixes: [prefix: string, destination: string][] = [
+  ["/category/", "/blog"],
+  ["/author/", "/blog"],
+  ["/tag/", "/blog"],
+  ["/our-blog/page/", "/blog"],
 ];
+
+export function legacyRedirectMap(path: string): string | null {
+  const exact = legacyRedirects[path];
+  if (exact) return exact;
+  // WordPress paginated posts and feeds, e.g. /<slug>/feed, /<slug>/amp
+  const base = path.replace(/\/(feed|amp)$/, "");
+  if (base !== path && legacyRedirects[base]) return legacyRedirects[base];
+  for (const [prefix, dest] of legacyPrefixes) if (path.startsWith(prefix)) return dest;
+  return null;
+}
